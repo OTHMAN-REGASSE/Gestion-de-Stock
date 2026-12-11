@@ -64,5 +64,5 @@ Mohamed Taha MAHJOUBI.
 ### 2. Liste des produits
 ![Liste des produits](Listedesproduits.png)
 
-### 3. Ajouter un produit
-![Ajouter un produit](screenshots/ajouter-produit.png)
+### 3. Gestion des mouvement
+![Gestion des mouvement](Gestiondesmouvement.png)
