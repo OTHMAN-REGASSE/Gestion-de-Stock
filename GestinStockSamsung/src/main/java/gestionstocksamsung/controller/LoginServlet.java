@@ -26,6 +26,18 @@ public class LoginServlet extends HttpServlet {
                          HttpServletResponse response)
                          throws ServletException, IOException {
 
+        // Si l'utilisateur est déjà connecté
+        HttpSession session = request.getSession(false);
+
+        if (session != null
+                && session.getAttribute("utilisateur") != null) {
+
+            response.sendRedirect(
+                request.getContextPath() + "/dashboard"
+            );
+            return;
+        }
+
         request.getRequestDispatcher(
             "/WEB-INF/views/login.jsp"
         ).forward(request, response);
@@ -38,19 +50,25 @@ public class LoginServlet extends HttpServlet {
                           throws ServletException, IOException {
 
         request.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html;charset=UTF-8");
 
         String email = request.getParameter("email");
         String motDePasse = request.getParameter("motDePasse");
 
+        // Vérification des champs
         if (email == null || motDePasse == null
                 || email.trim().isEmpty()
                 || motDePasse.isEmpty()) {
 
             request.setAttribute(
-                "erreur", "Veuillez remplir tous les champs."
+                "erreur",
+                "Veuillez remplir tous les champs."
             );
 
-            doGet(request, response);
+            request.getRequestDispatcher(
+                "/WEB-INF/views/login.jsp"
+            ).forward(request, response);
+
             return;
         }
 
@@ -68,12 +86,22 @@ public class LoginServlet extends HttpServlet {
 
                 if (rs.next()) {
 
-                    // Créer une nouvelle session
-                    HttpSession session = request.getSession(true);
+                    // Supprimer l'ancienne session
+                    HttpSession ancienneSession =
+                        request.getSession(false);
 
-                    // Enregistrer l'utilisateur connecté
+                    if (ancienneSession != null) {
+                        ancienneSession.invalidate();
+                    }
+
+                    // Créer une nouvelle session
+                    HttpSession session =
+                        request.getSession(true);
+
+                    // Enregistrer les informations utilisateur
                     session.setAttribute(
-                        "utilisateur", rs.getString("email")
+                        "utilisateur",
+                        rs.getString("email")
                     );
 
                     session.setAttribute(
@@ -82,12 +110,16 @@ public class LoginServlet extends HttpServlet {
                     );
 
                     session.setAttribute(
-                        "nomUtilisateur", rs.getString("nom")
+                        "nomUtilisateur",
+                        rs.getString("nom")
                     );
 
-                    // Redirection vers les produits
+                    // Durée de session : 30 minutes
+                    session.setMaxInactiveInterval(30 * 60);
+
+                    // Redirection vers le tableau de bord
                     response.sendRedirect(
-                        request.getContextPath() + "/produits"
+                        request.getContextPath() + "/dashboard"
                     );
 
                 } else {
@@ -97,14 +129,17 @@ public class LoginServlet extends HttpServlet {
                         "Email ou mot de passe incorrect."
                     );
 
-                    doGet(request, response);
+                    request.getRequestDispatcher(
+                        "/WEB-INF/views/login.jsp"
+                    ).forward(request, response);
                 }
             }
 
         } catch (SQLException e) {
 
             throw new ServletException(
-                "Erreur lors de la connexion", e
+                "Erreur lors de la connexion à la base de données.",
+                e
             );
         }
     }
