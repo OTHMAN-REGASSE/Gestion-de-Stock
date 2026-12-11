@@ -3,6 +3,7 @@
 
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <title>Dashboard Samsung</title>
@@ -57,10 +58,20 @@
             border-radius: 5px;
         }
 
+        nav a:hover {
+            opacity: 0.85;
+        }
+
         .alert {
             color: #dc3545;
         }
+
+        /* Bouton Déconnexion */
+        nav a.logout {
+            background: #dc3545;
+        }
     </style>
+
 </head>
 
 <body>
@@ -116,11 +127,29 @@
     <h2>Navigation</h2>
 
     <nav>
-        <a href="${pageContext.request.contextPath}/produits">Produits</a>
 
-        <a href="${pageContext.request.contextPath}/categories">Catégories</a>
+        <a href="${pageContext.request.contextPath}/produits">
+            Produits
+        </a>
 
-        <a href="${pageContext.request.contextPath}/mouvements">Mouvements</a>
+        <a href="${pageContext.request.contextPath}/categories">
+            Catégories
+        </a>
+
+        <a href="${pageContext.request.contextPath}/mouvements">
+            Mouvements
+        </a>
+
+        <a href="${pageContext.request.contextPath}/utilisateurs">
+            Utilisateurs
+        </a>
+
+        <!-- Bouton Déconnexion -->
+        <a class="logout"
+           href="${pageContext.request.contextPath}/logout">
+            Déconnexion
+        </a>
+
     </nav>
 
 </div>
