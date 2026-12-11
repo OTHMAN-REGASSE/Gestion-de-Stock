@@ -56,3 +56,13 @@ Le script SQL se trouve dans le dossier `database/`.
 
 Othman Regasse.
 Mohamed Taha MAHJOUBI.
+## 📸 Captures d'écran
+
+### 1. Tableau de bord
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Liste des produits
+![Liste des produits](screenshots/produits.png)
+
+### 3. Ajouter un produit
+![Ajouter un produit](screenshots/ajouter-produit.png)
