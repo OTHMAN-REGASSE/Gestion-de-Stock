@@ -54,4 +54,5 @@ Le script SQL se trouve dans le dossier `database/`.
 
 ## 👨‍💻 Auteur
 
-Étudiant en Ingénierie Logicielle et Réseaux (ILR).
+Othman Regasse
+Mohamed Taha MAHJOUBI.
