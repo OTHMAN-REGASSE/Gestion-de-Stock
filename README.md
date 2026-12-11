@@ -59,7 +59,7 @@ Mohamed Taha MAHJOUBI.
 ## 📸 Captures d'écran
 
 ### 1. Tableau de bord
-![Dashboard](screenshots/dashboard.png)
+![Dashboard]Tableau-de-bord.png)
 
 ### 2. Liste des produits
 ![Liste des produits](Listedesproduits.png)
