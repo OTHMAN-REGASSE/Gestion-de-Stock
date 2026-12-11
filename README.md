@@ -62,7 +62,7 @@ Mohamed Taha MAHJOUBI.
 ![Dashboard](screenshots/dashboard.png)
 
 ### 2. Liste des produits
-![Liste des produits](screenshots/produits.png)
+![Liste des produits](Listedesproduits.png)
 
 ### 3. Ajouter un produit
 ![Ajouter un produit](screenshots/ajouter-produit.png)
